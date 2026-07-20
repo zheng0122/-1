@@ -1,0 +1,21 @@
+{
+  "pages": [
+    "pages/login/index",
+    "pages/home/index",
+    "pages/skin-test/index",
+    "pages/recommendations/index",
+    "pages/mall/index",
+    "pages/profile/index",
+    "pages/product-detail/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#FFF0F5",
+    "navigationBarTitleText": "AI智能测肤",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#E8E8E8"
+  },
+
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,148 @@
+<view class="page-container">
+  <view class="header-card">
+    <view class="header-top">
+      <text class="page-title">产品推荐</text>
+      <view class="filter-btn" bindtap="openFilter">
+        <text class="filter-icon">⚙️</text>
+        <text class="filter-text">筛选</text>
+      </view>
+    </view>
+    <scroll-view class="tabs-scroll" scroll-x enable-flex>
+      <view class="tabs-list">
+        <view 
+          class="tab-item {{activeTab === item.id ? 'active' : ''}}"
+          wx:for="{{tabs}}"
+          wx:key="id"
+          bindtap="switchTab"
+          data-tabid="{{item.id}}"
+        >
+          <text class="tab-text">{{item.label}}</text>
+        </view>
+      </view>
+    </scroll-view>
+
+    <view class="filter-tags" wx:if="{{selectedSkinType || selectedProblem}}">
+      <view class="filter-tag" wx:if="{{selectedSkinType}}" bindtap="clearSkinType">
+        <text class="tag-text">{{skinTypeMap[selectedSkinType]}}</text>
+        <text class="tag-close">✕</text>
+      </view>
+      <view class="filter-tag" wx:if="{{selectedProblem}}" bindtap="clearProblem">
+        <text class="tag-text">{{problemMap[selectedProblem]}}</text>
+        <text class="tag-close">✕</text>
+      </view>
+      <view class="clear-all" bindtap="clearAllFilters" wx:if="{{selectedSkinType || selectedProblem}}">
+        <text class="clear-text">清除全部</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="product-list">
+    <view 
+      class="product-card card"
+      wx:for="{{getFilteredProducts()}}"
+      wx:key="id"
+      bindtap="goToProductDetail"
+      data-productid="{{item.id}}"
+    >
+      <view class="image-wrapper">
+        <image 
+          class="product-image" 
+          src="{{item.loaded ? item.imageUrl : defaultImage}}" 
+          mode="aspectFill"
+          catchtap="openImagePreview"
+          data-imageurl="{{item.imageUrl}}"
+          bindload="onImageLoad"
+          binderror="onImageError"
+          data-index="{{index}}"
+          lazy-load
+        ></image>
+        <view class="image-loading" wx:if="{{!item.loaded}}">
+          <text class="loading-icon">⏳</text>
+        </view>
+      </view>
+      <view class="product-info">
+        <view class="product-header">
+          <text class="product-brand">{{item.brand}}</text>
+          <view 
+            class="favorite-icon {{isFavorite(item.id) ? 'active' : ''}}"
+            catchtap="toggleFavorite"
+            data-productid="{{item.id}}"
+          >
+            <text class="icon">❤</text>
+          </view>
+        </view>
+        <text class="product-name">{{item.name}}</text>
+        <text class="product-desc">{{item.description}}</text>
+        <view class="product-footer">
+          <text class="product-price">¥{{item.price}}</text>
+          <view class="product-tags">
+            <text class="tag">{{item.suitableSkin.join(', ')}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="no-results" wx:if="{{getFilteredProducts().length === 0}}">
+    <text class="no-results-icon">📭</text>
+    <text class="no-results-text">暂无符合条件的产品</text>
+  </view>
+
+  <tabBar currentPage="recommendations" />
+
+  <view class="filter-modal" wx:if="{{showFilter}}" bindtap="closeFilter">
+    <view class="filter-content" catchtap="onFilterContentClick">
+      <view class="filter-header">
+        <text class="filter-title">筛选条件</text>
+        <text class="filter-close" bindtap="closeFilter">✕</text>
+      </view>
+
+      <view class="filter-section">
+        <text class="section-label">肤质类型</text>
+        <view class="filter-options">
+          <view 
+            class="filter-option {{selectedSkinType === item.value ? 'active' : ''}}"
+            wx:for="{{skinTypes}}"
+            wx:key="value"
+            bindtap="selectSkinType"
+            data-value="{{item.value}}"
+          >
+            <text class="option-text">{{item.label}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="filter-section">
+        <text class="section-label">肌肤问题</text>
+        <view class="filter-options">
+          <view 
+            class="filter-option {{selectedProblem === item.value ? 'active' : ''}}"
+            wx:for="{{problems}}"
+            wx:key="value"
+            bindtap="selectProblem"
+            data-value="{{item.value}}"
+          >
+            <text class="option-text">{{item.label}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="filter-actions">
+        <view class="action-btn cancel" bindtap="closeFilter">
+          <text class="btn-text">取消</text>
+        </view>
+        <view class="action-btn confirm" bindtap="applyFilters">
+          <text class="btn-text">确定</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <image-preview 
+    visible="{{previewVisible}}" 
+    images="{{previewImages}}" 
+    current-index="{{previewIndex}}"
+    bind:close="closeImagePreview"
+    bind:change="onPreviewChange"
+  ></image-preview>
+</view>

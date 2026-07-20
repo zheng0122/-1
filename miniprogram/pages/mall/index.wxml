@@ -1,0 +1,81 @@
+<view class="page-container">
+  <view class="search-header">
+    <view class="search-bar">
+      <text class="search-icon">🔍</text>
+      <input 
+        class="search-input" 
+        placeholder="搜索产品或品牌..." 
+        value="{{searchQuery}}"
+        bindinput="onSearch"
+      />
+      <text class="filter-icon">⚙️</text>
+    </view>
+  </view>
+
+  <view class="category-header">
+    <scroll-view class="category-scroll" scroll-x enable-flex>
+      <view class="category-list">
+        <view 
+          class="category-item {{activeCategory === item.id ? 'active' : ''}}"
+          wx:for="{{categories}}"
+          wx:key="id"
+          bindtap="switchCategory"
+          data-categoryid="{{item.id}}"
+        >
+          <text class="category-name">{{item.name}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="section-header">
+    <text class="section-title">热门推荐</text>
+  </view>
+
+  <view class="product-list">
+    <view 
+      class="product-card card"
+      wx:for="{{getFilteredProducts()}}"
+      wx:key="id"
+      bindtap="goToProductDetail"
+      data-productid="{{item.id}}"
+    >
+      <view class="image-wrapper">
+        <image 
+          class="product-image" 
+          src="{{item.loaded ? item.imageUrl : defaultImage}}" 
+          mode="aspectFill"
+          catchtap="openImagePreview"
+          data-imageurl="{{item.imageUrl}}"
+          bindload="onImageLoad"
+          binderror="onImageError"
+          data-index="{{index}}"
+          lazy-load
+        ></image>
+        <view class="image-loading" wx:if="{{!item.loaded}}">
+          <text class="loading-icon">⏳</text>
+        </view>
+      </view>
+      <view class="product-info">
+        <text class="product-brand">{{item.brand}}</text>
+        <text class="product-name">{{item.name}}</text>
+        <text class="product-desc">{{item.description}}</text>
+        <view class="product-footer">
+          <text class="product-price">¥{{item.price}}</text>
+          <view class="compare-tag">
+            <text class="tag-text">比价</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <tabBar currentPage="mall" />
+  
+  <image-preview 
+    visible="{{previewVisible}}" 
+    images="{{previewImages}}" 
+    current-index="{{previewIndex}}"
+    bind:close="closeImagePreview"
+    bind:change="onPreviewChange"
+  ></image-preview>
+</view>

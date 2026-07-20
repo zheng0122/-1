@@ -1,0 +1,152 @@
+<view class="page-container">
+  <view class="initial-stage" wx:if="{{stage === 'initial'}}">
+    <view class="camera-icon">
+      <text class="icon-text">📷</text>
+    </view>
+    <text class="stage-title">开启肌肤检测之旅</text>
+    <text class="stage-desc">上传面部照片，AI将为您分析肤质状况\n建议在光线充足的环境下拍摄</text>
+    
+    <view class="btn-group">
+      <view class="btn-primary" bindtap="onCapture">
+        <text class="btn-icon">📷</text>
+        <text class="btn-text">拍照检测</text>
+      </view>
+      <view class="btn-secondary" bindtap="onUpload">
+        <text class="btn-icon">📁</text>
+        <text class="btn-text">从相册选择</text>
+      </view>
+    </view>
+
+    <view class="tips-card card">
+      <text class="tips-icon">💡</text>
+      <view class="tips-content">
+        <text class="tips-title">拍摄注意事项</text>
+        <text class="tips-list">• 请在自然光下拍摄，避免强光或逆光\n• 保持面部正对镜头，露出完整面部\n• 不要佩戴帽子、口罩等遮挡物\n• 保持表情自然，不要过度微笑</text>
+      </view>
+    </view>
+
+    <view class="history-section">
+      <view class="history-header">
+        <text class="history-title">📊 历史肤质报告</text>
+        <text class="history-more">查看全部</text>
+      </view>
+      
+      <scroll-view class="history-scroll" scroll-x enable-flex>
+        <view class="history-list">
+          <view 
+            class="history-card card" 
+            wx:for="{{skinHistory}}" 
+            wx:key="id"
+            bindtap="viewHistoryReport"
+            data-record="{{item}}"
+          >
+            <view class="history-score">
+              <text class="score-num">{{item.score}}</text>
+              <text class="score-label">分</text>
+            </view>
+            <view class="history-info">
+              <text class="history-type">{{skinTypeMap[item.skinType]}}</text>
+              <text class="history-date">{{item.createdAt}}</text>
+            </view>
+            <view class="history-problems">
+              <text class="problem-tag" wx:for="{{item.problems.slice(0, 2)}}" wx:key="type">{{item.type}}</text>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <view class="capturing-stage" wx:if="{{stage === 'capturing'}}">
+    <view class="image-preview">
+      <image 
+        class="preview-image" 
+        src="{{uploadedImage}}" 
+        mode="aspectFill"
+        bindtap="openImagePreview"
+      ></image>
+      <view class="close-btn" bindtap="onReset">
+        <text class="close-icon">✕</text>
+      </view>
+    </view>
+    
+    <view class="btn-group">
+      <view class="btn-secondary" bindtap="onReset">
+        <text class="btn-text">重拍</text>
+      </view>
+      <view class="btn-primary" bindtap="onConfirm">
+        <text class="btn-text">确认检测</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="analyzing-stage" wx:if="{{stage === 'analyzing'}}">
+    <view class="analyzing-icon">
+      <view class="spinner"></view>
+    </view>
+    <text class="stage-title">AI正在分析您的肤质</text>
+    <text class="stage-desc">请稍候，正在生成检测报告...</text>
+    
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: {{progress}}%"></view>
+    </view>
+    <text class="progress-text">{{progress}}%</text>
+  </view>
+
+  <view class="result-stage" wx:if="{{stage === 'result'}}">
+    <view class="result-card card">
+      <text class="result-title">检测报告</text>
+      <view class="score-section">
+        <view class="score-circle">
+          <text class="score-text">{{currentRecord.score}}</text>
+        </view>
+        <view class="score-info">
+          <text class="score-label">肤质评分</text>
+          <text class="score-level">良好</text>
+        </view>
+      </view>
+      <view class="skin-type-tag">
+        <text class="tag-text">{{skinTypeMap[currentRecord.skinType]}}</text>
+      </view>
+    </view>
+
+    <view class="problems-card card">
+      <text class="card-title">⚠️ 肌肤问题分析</text>
+      <view class="problem-item" wx:for="{{currentRecord.problems}}" wx:key="type">
+        <view class="problem-header">
+          <text class="problem-name">{{item.type}}</text>
+          <text class="problem-severity">{{item.severity}}%</text>
+        </view>
+        <view class="problem-bar">
+          <view class="problem-fill" style="width: {{item.severity}}%"></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="report-card card">
+      <text class="card-title">肤质详情</text>
+      <text class="report-text">{{currentRecord.report}}</text>
+    </view>
+
+    <view class="suggestions-card card">
+      <text class="card-title">✅ 改善建议</text>
+      <view class="suggestion-item" wx:for="{{currentRecord.suggestions}}" wx:key="index">
+        <text class="suggestion-number">{{index + 1}}</text>
+        <text class="suggestion-text">{{item}}</text>
+      </view>
+    </view>
+
+    <view class="action-btn btn-primary" bindtap="goToRecommendations">
+      <text class="btn-text">查看推荐产品</text>
+    </view>
+  </view>
+  <tabBar currentPage="skin-test" />
+  
+  <image-preview 
+    visible="{{previewVisible}}" 
+    images="{{previewImages}}" 
+    current-index="{{previewIndex}}"
+    bind:close="closeImagePreview"
+    bind:change="onPreviewChange"
+  ></image-preview>
+</view>

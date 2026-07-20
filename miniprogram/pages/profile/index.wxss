@@ -1,0 +1,304 @@
+.page-container {
+  min-height: 100vh;
+  background-color: #E8E8E8;
+  padding-bottom: 120rpx;
+}
+
+.profile-header {
+  position: relative;
+}
+
+.header-bg {
+  height: 280rpx;
+  background: linear-gradient(135deg, #FFB6C1 0%, #FF69B4 100%);
+}
+
+.user-card {
+  position: relative;
+  margin: -100rpx 24rpx 24rpx;
+  padding: 32rpx;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.1);
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  background: linear-gradient(135deg, #FFB6C1 0%, #FF69B4 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 24rpx;
+}
+
+.avatar-text {
+  font-size: 48rpx;
+  color: #FFFFFF;
+}
+
+.user-detail {
+  flex: 1;
+}
+
+.user-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333333;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.user-meta {
+  display: flex;
+  align-items: center;
+}
+
+.meta-item {
+  font-size: 26rpx;
+  color: #696969;
+}
+
+.meta-divider {
+  font-size: 26rpx;
+  color: #CCCCCC;
+  margin: 0 12rpx;
+}
+
+.user-phone {
+  padding-top: 16rpx;
+  border-top: 2rpx solid #F0F0F0;
+}
+
+.phone-text {
+  font-size: 26rpx;
+  color: #696969;
+}
+
+.content-area {
+  padding: 0 24rpx;
+}
+
+.skin-report-card {
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.card-icon {
+  font-size: 28rpx;
+  margin-right: 8rpx;
+}
+
+.card-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.report-content {
+  display: flex;
+  align-items: center;
+}
+
+.report-score {
+  display: flex;
+  align-items: baseline;
+  margin-right: 24rpx;
+}
+
+.score-num {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #FF69B4;
+}
+
+.score-label {
+  font-size: 24rpx;
+  color: #999999;
+  margin-left: 4rpx;
+}
+
+.report-info {
+  flex: 1;
+}
+
+.report-type {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333333;
+  display: block;
+  margin-bottom: 4rpx;
+}
+
+.report-date {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.arrow-icon {
+  font-size: 28rpx;
+  color: #999999;
+}
+
+.action-card {
+  padding: 0;
+  margin-bottom: 20rpx;
+}
+
+.action-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+}
+
+.action-icon {
+  font-size: 36rpx;
+  margin-right: 16rpx;
+}
+
+.action-text {
+  flex: 1;
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.action-count {
+  font-size: 24rpx;
+  color: #696969;
+  margin-right: 12rpx;
+}
+
+.order-status {
+  display: flex;
+  gap: 16rpx;
+  margin-right: 12rpx;
+}
+
+.status-tag {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 60rpx;
+}
+
+.status-tag .tag-text {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #FF69B4;
+}
+
+.status-tag .tag-label {
+  font-size: 20rpx;
+  color: #999999;
+}
+
+.action-divider {
+  height: 2rpx;
+  background: #F0F0F0;
+  margin: 0 24rpx;
+}
+
+.vip-card {
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  background: linear-gradient(135deg, #FFF8E1 0%, #FFF0F5 100%);
+  border: 2rpx solid #FFE0B2;
+}
+
+.vip-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.vip-icon {
+  font-size: 40rpx;
+  margin-right: 12rpx;
+}
+
+.vip-info {
+  flex: 1;
+}
+
+.vip-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333333;
+  display: block;
+  margin-bottom: 4rpx;
+}
+
+.vip-level {
+  font-size: 24rpx;
+  color: #FF9800;
+}
+
+.vip-arrow {
+  padding: 8rpx;
+}
+
+.vip-benefits {
+  display: flex;
+  gap: 32rpx;
+}
+
+.benefit-item {
+  display: flex;
+  align-items: center;
+}
+
+.benefit-icon {
+  font-size: 28rpx;
+  margin-right: 8rpx;
+}
+
+.benefit-text {
+  font-size: 24rpx;
+  color: #696969;
+}
+
+.menu-card {
+  padding: 0;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+}
+
+.menu-icon {
+  font-size: 32rpx;
+  margin-right: 16rpx;
+}
+
+.menu-text {
+  flex: 1;
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.menu-item.logout .menu-text {
+  color: #EF4444;
+}
+
+.menu-divider {
+  height: 2rpx;
+  background: #F0F0F0;
+  margin: 0 24rpx;
+}

@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "tabBar": "../../components/tabBar",
+    "image-preview": "../../components/image-preview"
+  }
+}

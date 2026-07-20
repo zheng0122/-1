@@ -1,0 +1,12 @@
+<view class="tab-bar">
+  <view 
+    class="tab-item {{currentPage === item.id ? 'active' : ''}}"
+    wx:for="{{tabs}}"
+    wx:key="id"
+    bindtap="switchTab"
+    data-tabid="{{item.id}}"
+  >
+    <text class="tab-icon">{{item.icon}}</text>
+    <text class="tab-label">{{item.label}}</text>
+  </view>
+</view>

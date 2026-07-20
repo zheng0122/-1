@@ -1,0 +1,42 @@
+<view class="image-preview-mask" wx:if="{{visible}}" bindtap="closePreview">
+  <view class="image-preview-container">
+    <view class="preview-header">
+      <text class="preview-close" bindtap="closePreview">✕</text>
+      <text class="preview-indicator">{{currentIndex + 1}}/{{images.length}}</text>
+    </view>
+    
+    <scroll-view class="preview-scroll" scroll-x scroll-with-animation bindscroll="onScroll">
+      <view class="preview-images">
+        <image wx:for="{{images}}" wx:key="index" class="preview-image" src="{{item}}" mode="aspectFit" bindtap="toggleZoom" bindload="onImageLoad" binderror="onImageError"></image>
+      </view>
+    </scroll-view>
+    
+    <view class="preview-toolbar">
+      <view class="toolbar-btn" bindtap="zoomOut">
+        <text class="toolbar-icon">−</text>
+        <text class="toolbar-label">缩小</text>
+      </view>
+      <view class="toolbar-btn" bindtap="resetZoom">
+        <text class="toolbar-icon">⟲</text>
+        <text class="toolbar-label">复位</text>
+      </view>
+      <view class="toolbar-btn" bindtap="zoomIn">
+        <text class="toolbar-icon">+</text>
+        <text class="toolbar-label">放大</text>
+      </view>
+      <view class="toolbar-btn" bindtap="saveImage">
+        <text class="toolbar-icon">↓</text>
+        <text class="toolbar-label">保存</text>
+      </view>
+    </view>
+    
+    <view class="preview-nav" wx:if="{{images.length > 1}}">
+      <view class="nav-btn prev" bindtap="prevImage" wx:if="{{currentIndex > 0}}">
+        <text class="nav-icon">←</text>
+      </view>
+      <view class="nav-btn next" bindtap="nextImage" wx:if="{{currentIndex < images.length - 1}}">
+        <text class="nav-icon">→</text>
+      </view>
+    </view>
+  </view>
+</view>

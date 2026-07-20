@@ -1,0 +1,33 @@
+<view class="login-container">
+  <view class="logo-section">
+    <view class="logo-circle">
+      <text class="logo-text">AI</text>
+    </view>
+    <text class="app-title">AI智能测肤</text>
+    <text class="app-subtitle">精准分析肤质，定制专属护肤方案</text>
+  </view>
+  
+  <view class="login-section">
+    <view class="login-btn" bindtap="onWechatLogin">
+      <view class="wechat-icon">
+        <text class="icon-text">微信</text>
+      </view>
+      <text class="btn-text">微信一键登录</text>
+      <view class="arrow-icon">
+        <text class="arrow">→</text>
+      </view>
+    </view>
+    
+    <view class="login-tip">
+      <text class="tip-text">登录即表示同意</text>
+      <text class="tip-link">《用户协议》</text>
+      <text class="tip-text">和</text>
+      <text class="tip-link">《隐私政策》</text>
+    </view>
+  </view>
+  
+  <view class="loading-overlay" wx:if="{{isLoading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">登录中...</text>
+  </view>
+</view>

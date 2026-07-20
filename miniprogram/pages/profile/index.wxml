@@ -1,0 +1,119 @@
+<view class="page-container">
+  <view class="profile-header">
+    <view class="header-bg"></view>
+    <view class="user-card card">
+      <view class="user-info">
+        <view class="avatar">
+          <text class="avatar-text">{{user && user.nickname && user.nickname.charAt(0) || '美'}}</text>
+        </view>
+        <view class="user-detail">
+          <text class="user-name">{{user && user.nickname || '用户'}}</text>
+          <view class="user-meta">
+            <text class="meta-item">{{user && user.age || 25}}岁</text>
+            <text class="meta-divider">·</text>
+            <text class="meta-item">{{user && user.gender || '女'}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="user-phone">
+        <text class="phone-text">{{user && user.phone || ''}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="content-area">
+    <view class="skin-report-card card" bindtap="goToSkinTest">
+      <view class="card-header">
+        <text class="card-icon">📊</text>
+        <text class="card-title">最新肤质报告</text>
+      </view>
+      <view class="report-content">
+        <view class="report-score">
+          <text class="score-num">{{skinRecord && skinRecord.score || 0}}</text>
+          <text class="score-label">分</text>
+        </view>
+        <view class="report-info">
+          <text class="report-type">{{skinRecord && skinTypeMap[skinRecord.skinType] || '未检测'}}</text>
+          <text class="report-date">{{skinRecord && skinRecord.createdAt || ''}}</text>
+        </view>
+        <text class="arrow-icon">→</text>
+      </view>
+    </view>
+
+    <view class="action-card card">
+      <view class="action-item" bindtap="goToRecommendations">
+        <text class="action-icon">❤</text>
+        <text class="action-text">我的收藏</text>
+        <text class="action-count">{{favorites.length}}件</text>
+        <text class="arrow-icon">→</text>
+      </view>
+      <view class="action-divider"></view>
+      <view class="action-item">
+        <text class="action-icon">🛒</text>
+        <text class="action-text">我的订单</text>
+        <view class="order-status">
+          <view class="status-tag" wx:for="{{orderStatusCounts}}" wx:key="status">
+            <text class="tag-text">{{item.count}}</text>
+            <text class="tag-label">{{item.status}}</text>
+          </view>
+        </view>
+        <text class="arrow-icon">→</text>
+      </view>
+    </view>
+
+    <view class="vip-card card">
+      <view class="vip-header">
+        <text class="vip-icon">👑</text>
+        <view class="vip-info">
+          <text class="vip-title">VIP会员中心</text>
+          <text class="vip-level">黄金会员</text>
+        </view>
+        <view class="vip-arrow">
+          <text class="arrow-icon">→</text>
+        </view>
+      </view>
+      <view class="vip-benefits">
+        <view class="benefit-item">
+          <text class="benefit-icon">🎁</text>
+          <text class="benefit-text">专属折扣95折</text>
+        </view>
+        <view class="benefit-item">
+          <text class="benefit-icon">🚀</text>
+          <text class="benefit-text">优先发货</text>
+        </view>
+        <view class="benefit-item">
+          <text class="benefit-icon">🎟️</text>
+          <text class="benefit-text">每月免费测肤</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="menu-card card">
+      <view class="menu-item">
+        <text class="menu-icon">⚙️</text>
+        <text class="menu-text">设置</text>
+        <text class="arrow-icon">→</text>
+      </view>
+      <view class="menu-divider"></view>
+      <view class="menu-item">
+        <text class="menu-icon">❓</text>
+        <text class="menu-text">帮助中心</text>
+        <text class="arrow-icon">→</text>
+      </view>
+      <view class="menu-divider"></view>
+      <view class="menu-item">
+        <text class="menu-icon">ℹ️</text>
+        <text class="menu-text">关于我们</text>
+        <text class="arrow-icon">→</text>
+      </view>
+      <view class="menu-divider"></view>
+      <view class="menu-item logout" bindtap="logout">
+        <text class="menu-icon">🚪</text>
+        <text class="menu-text">退出登录</text>
+        <text class="arrow-icon">→</text>
+      </view>
+    </view>
+  </view>
+
+  <tabBar currentPage="profile" />
+</view>

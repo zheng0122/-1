@@ -1,0 +1,85 @@
+<view class="page-container">
+  <view class="image-section">
+    <image 
+      class="product-image" 
+      src="{{product.imageUrl}}" 
+      mode="aspectFill"
+      bindtap="openImagePreview"
+      binderror="onImageError"
+    ></image>
+    <view class="back-btn" bindtap="onBack">
+      <text class="back-icon">←</text>
+    </view>
+    <view 
+      class="favorite-btn {{isFavorite ? 'active' : ''}}"
+      bindtap="toggleFavorite"
+    >
+      <text class="favorite-icon">{{isFavorite ? '❤' : '🤍'}}</text>
+    </view>
+    <view class="preview-hint">
+      <text class="hint-icon">👆</text>
+      <text class="hint-text">点击图片查看大图</text>
+    </view>
+  </view>
+
+  <view class="info-card">
+    <view class="product-header">
+      <view class="product-info">
+        <text class="product-brand">{{product.brand}}</text>
+        <text class="product-name">{{product.name}}</text>
+      </view>
+      <text class="product-price">¥{{product.price}}</text>
+    </view>
+    <view class="product-tags">
+      <text class="tag" wx:for="{{product.effects}}" wx:key="index">{{getEffectName(item)}}</text>
+    </view>
+  </view>
+
+  <view class="compare-card card">
+    <text class="card-title">🔍 全网比价</text>
+    <view class="price-item" wx:for="{{prices}}" wx:key="platform">
+      <view class="price-left">
+        <view class="platform-tag">
+          <text class="platform-name">{{item.platform}}</text>
+        </view>
+        <text class="price-url">{{item.productUrl}}</text>
+        <text class="price-time">{{item.lastUpdated}}</text>
+      </view>
+      <text class="price-value">¥{{item.price}}</text>
+    </view>
+  </view>
+
+  <view class="detail-card card">
+    <text class="card-title">产品详情</text>
+    <text class="detail-text">{{product.description}}</text>
+  </view>
+
+  <view class="skin-card card">
+    <text class="card-title">适合肤质</text>
+    <view class="skin-tags">
+      <text class="skin-tag" wx:for="{{product.suitableSkin}}" wx:key="index">{{getSkinTypeName(item)}}</text>
+    </view>
+  </view>
+
+  <view class="bottom-bar">
+    <view class="bottom-item" bindtap="toggleFavorite">
+      <text class="bottom-icon">{{isFavorite ? '❤' : '🤍'}}</text>
+      <text class="bottom-label">收藏</text>
+    </view>
+    <view class="bottom-item" bindtap="shareProduct">
+      <text class="bottom-icon">🔗</text>
+      <text class="bottom-label">分享</text>
+    </view>
+    <view class="buy-btn" bindtap="buyProduct">
+      <text class="buy-text">立即购买</text>
+    </view>
+  </view>
+  
+  <image-preview 
+    visible="{{previewVisible}}" 
+    images="{{previewImages}}" 
+    current-index="{{previewIndex}}"
+    bind:close="closeImagePreview"
+    bind:change="onPreviewChange"
+  ></image-preview>
+</view>

@@ -1,0 +1,170 @@
+<view class="page-container">
+  <view class="search-header">
+    <view class="search-bar" bindtap="openSearch">
+      <text class="search-icon">🔍</text>
+      <text class="search-placeholder">搜索产品或品牌...</text>
+    </view>
+  </view>
+
+  <view class="hero-section" bindtap="goToSkinTest">
+    <view class="hero-bg">
+      <view class="hero-content">
+        <text class="hero-title">AI智能测肤</text>
+        <text class="hero-subtitle">精准分析肤质，定制专属护肤方案</text>
+        <view class="hero-btn">
+          <text class="btn-text">立即测肤</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="tip-card card">
+    <view class="tip-content">
+      <image class="tip-image" src="{{dailyTips[0].imageUrl}}" mode="aspectFill"></image>
+      <view class="tip-info">
+        <text class="tip-title">{{dailyTips[0].title}}</text>
+        <text class="tip-desc">{{dailyTips[0].content}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="category-card card">
+    <text class="section-title">分类入口</text>
+    <scroll-view class="category-scroll" scroll-x enable-flex>
+      <view class="category-list">
+        <view 
+          class="category-item" 
+          wx:for="{{categories}}" 
+          wx:key="id" 
+          bindtap="goToMall"
+        >
+          <view class="category-icon">
+            <text class="icon-text">{{item.name.charAt(0)}}</text>
+          </view>
+          <text class="category-name">{{item.name}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="recommend-section">
+    <view class="section-header">
+      <text class="section-title">{{skinTypeName}}专属推荐</text>
+      <text class="section-more">更多</text>
+    </view>
+    <view class="product-grid">
+      <view 
+        class="product-card card" 
+        wx:for="{{products}}" 
+        wx:key="id"
+        bindtap="goToProductDetail"
+        data-productid="{{item.id}}"
+      >
+        <view class="image-wrapper">
+          <image 
+            class="product-image" 
+            src="{{item.loaded ? item.imageUrl : defaultImage}}" 
+            mode="aspectFill"
+            catchtap="openImagePreview"
+            data-imageurl="{{item.imageUrl}}"
+            bindload="onImageLoad"
+            binderror="onImageError"
+            data-index="{{index}}"
+            lazy-load
+          ></image>
+          <view class="image-loading" wx:if="{{!item.loaded}}">
+            <text class="loading-icon">⏳</text>
+          </view>
+        </view>
+        <view class="product-info">
+          <text class="product-brand">{{item.brand}}</text>
+          <text class="product-name">{{item.name}}</text>
+          <text class="product-price">¥{{item.price}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  <tabBar currentPage="home" />
+
+  <view class="search-modal" wx:if="{{showSearch}}" bindtap="closeSearch">
+    <view class="search-content" catchtap="onSearchContentClick">
+      <view class="search-input-row">
+        <text class="search-icon">🔍</text>
+        <input 
+          class="search-input" 
+          placeholder="搜索产品或品牌..." 
+          value="{{searchQuery}}"
+          bindinput="onSearchInput"
+          focus="{{showSearch}}"
+        />
+        <text class="search-cancel" bindtap="closeSearch">取消</text>
+      </view>
+
+      <view class="search-history" wx:if="{{searchQuery === ''}}">
+        <view class="history-header">
+          <text class="history-title">搜索历史</text>
+          <text class="history-clear" bindtap="clearHistory">清空</text>
+        </view>
+        <view class="history-tags">
+          <text 
+            class="history-tag" 
+            wx:for="{{searchHistory}}" 
+            wx:key="index"
+            bindtap="searchByHistory"
+            data-keyword="{{item}}"
+          >{{item}}</text>
+        </view>
+      </view>
+
+      <view class="hot-search" wx:if="{{searchQuery === ''}}">
+        <text class="hot-title">热门搜索</text>
+        <view class="hot-tags">
+          <text 
+            class="hot-tag" 
+            wx:for="{{hotSearch}}" 
+            wx:key="index"
+            bindtap="searchByHot"
+            data-keyword="{{item}}"
+          >{{item}}</text>
+        </view>
+      </view>
+
+      <view class="search-results" wx:if="{{searchQuery !== ''}}">
+        <text class="results-title">搜索结果</text>
+        <view class="results-list" wx:if="{{filteredProducts.length > 0}}">
+          <view 
+            class="result-item" 
+            wx:for="{{filteredProducts}}" 
+            wx:key="id"
+            bindtap="goToProductDetail"
+            data-productid="{{item.id}}"
+          >
+            <image 
+              class="result-image" 
+              src="{{item.imageUrl}}" 
+              mode="aspectFill"
+              catchtap="openImagePreview"
+              data-imageurl="{{item.imageUrl}}"
+              binderror="onImageError"
+            ></image>
+            <view class="result-info">
+              <text class="result-name">{{item.name}}</text>
+              <text class="result-price">¥{{item.price}}</text>
+            </view>
+          </view>
+        </view>
+        <view class="no-results" wx:else>
+          <text class="no-results-text">未找到相关产品</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <image-preview 
+    visible="{{previewVisible}}" 
+    images="{{previewImages}}" 
+    current-index="{{previewIndex}}"
+    bind:close="closeImagePreview"
+    bind:change="onPreviewChange"
+  ></image-preview>
+</view>
